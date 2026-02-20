@@ -1,0 +1,9 @@
+# --- User-Uploads ---
+# Ignoriere den Uploads Ordner
+/uploads/*
+# der Üpload-Ordner soll in Git bleiben
+!/uploads/.gitkeep
+
+# --- Sicherheit ---
+# Ignoriere die DB Zugangsdaten (Passwörter)
+config.php

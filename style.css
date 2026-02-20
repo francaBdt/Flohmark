@@ -1,0 +1,505 @@
+/* ============================================================
+   GLOBALE VARIABLEN & GRUNDEINSTELLUNGEN
+   Definiert die Farbpalette und Schriftarten für die gesamte Seite.
+============================================================ */
+:root {
+    /* Farbpalette entsprechend dem Corporate Design */
+    --color-gold: #d1c791;
+    /* Goldton für Akzente */
+    --color-pink: #f3d8ce;
+    /* Zartes Rosa für Hintergründe */
+    --color-dark-red: #5e1104;
+    /* Dunkelrot für Überschriften/Texte */
+    --color-olive: #7f8330;
+    /* Olivgrün für Buttons/Labels */
+    --text-color: #333333;
+    /* Standard Dunkelgrau für Text */
+
+    /* Schriftarten: "Zeitlos" (Serifen) für Überschriften, Modern (Sans-Serif) für Text */
+    --font-heading: 'Georgia', 'Times New Roman', serif;
+    --font-body: 'Arial', 'Helvetica', sans-serif;
+}
+
+/* Alle Elemente sollen Border und Padding in die Gesamtbreite einrechnen */
+* {
+    box-sizing: border-box;
+}
+
+/* ============================================================
+   BODY STYLING
+   Zentralisiert den Inhalt auf dem Bildschirm (Flexbox).
+============================================================ */
+body {
+    background-color: #ffffff;
+    color: var(--text-color);
+    font-family: var(--font-body);
+    margin: 0;
+    padding: 0;
+}
+
+/* Neue Klasse für zentrierte Seiten (Login, Registrieren, etc.) */
+.centered-layout {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* ============================================================
+   LAYOUT CONTAINER
+   Das Haupt-Layout, das Logo-Bereich (links) und Formular (rechts) enthält.
+============================================================ */
+.container {
+    display: flex;
+    flex-direction: row;
+    /* Elemente nebeneinander */
+    width: 90%;
+    max-width: 1000px;
+    /* Maximale Breite begrenzt */
+    background-color: #fff;
+
+    /* Schatten für Tiefe und abgerundete Ecken */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
+    /* Inhalt, der übersteht, wird abgeschnitten */
+    min-height: 600px;
+}
+
+/* Basisklasse für beide Hälften des Containers */
+.box {
+    flex: 1;
+    /* Beide Boxen nehmen gleich viel Platz ein (50/50) */
+    padding: 50px;
+    /* Innenabstand */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Inhalt vertikal zentriert */
+}
+
+/* Linke Box: Bereich für das Logo */
+.box:first-child {
+    background-color: var(--color-pink);
+    align-items: center;
+    /* Horizontal zentriert */
+    justify-content: center;
+    /* Vertikal zentriert */
+    border-right: 1px solid rgba(0, 0, 0, 0.05);
+    /* Zarte Trennlinie */
+}
+
+/* Rechte Box: Bereich für das Formular */
+.box:last-child {
+    background-color: #ffffff;
+}
+
+/* ============================================================
+   TYPOGRAPHIE
+   Überschriften, Text und Links.
+============================================================ */
+h1 {
+    font-family: var(--font-heading);
+    color: var(--color-dark-red);
+    margin-bottom: 30px;
+    font-size: 2rem;
+    font-weight: normal;
+    /* Nicht fett, wirkt eleganter */
+
+    /* Zierlinie unter der Überschrift */
+    border-bottom: 2px solid var(--color-pink);
+    padding-bottom: 15px;
+}
+
+p {
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+/* Link-Styling */
+a {
+    color: var(--color-dark-red);
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: 1px solid transparent;
+    /* Platzhalter für Hover-Effekt */
+    transition: border-color 0.3s ease;
+}
+
+a:hover {
+    border-bottom-color: var(--color-dark-red);
+    /* Linie erscheint beim Drüberfahren */
+}
+
+/* Logo Bild-Anpassung */
+.logo {
+    max-width: 80%;
+    /* Bild passt sich der Box an, wird nicht zu groß */
+    height: auto;
+    display: block;
+}
+
+/* ============================================================
+   FORMULAR ELEMENTE
+   Allgemeine Styles für Formular-Container und Gruppen.
+============================================================ */
+form {
+    display: flex;
+    flex-direction: column;
+    /* Inputs untereinander */
+    width: 100%;
+}
+
+/* Gruppe aus Label und Input */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+/* Labels (Beschriftungen) über den Feldern */
+.form-group label,
+.section-label {
+    margin-bottom: 10px;
+    color: var(--color-dark-red);
+    font-family: var(--font-body);
+    font-weight: bold;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    /* Alles in GROSSBUCHSTABEN */
+    letter-spacing: 1px;
+    /* Zeichenabstand erhöht */
+}
+
+/* ============================================================
+   INPUTS & TEXTAREAS
+   Design für Eingabefelder, Auswahlboxen und Textfelder.
+============================================================ */
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+textarea,
+select {
+    width: 100%;
+    /* Füllt die Elternbox komplett aus */
+    padding: 15px;
+    /* Angenehmer Innenabstand */
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    /* Leicht abgerundet */
+    font-size: 1rem;
+    font-family: var(--font-body);
+    color: var(--text-color);
+    background-color: #fafafa;
+    transition: all 0.3s ease;
+    /* Weicher Übergang bei Fokus */
+}
+
+/* Fokus-Zustand (wenn man in das Feld klickt) */
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--color-olive);
+    background-color: #fff;
+    outline: none;
+    /* Sanfter Olivgrüner Schatten */
+    box-shadow: 0 0 0 4px rgba(127, 131, 48, 0.1);
+}
+
+/* Spezifische Einstellungen für Textfelder (Beschreibung) */
+textarea {
+    resize: vertical;
+    /* Nur vertikal vergrößerbar */
+    min-height: 120px;
+    /* Mindesthöhe */
+    width: 100%;
+}
+
+
+/* ============================================================
+   NEBENEINANDER LIEGENDE FELDER (GRID)
+   Für Preis und Menge, damit sie nebeneinander stehen.
+============================================================ */
+.form-row {
+    display: flex;
+    gap: 30px;
+    /* Abstand zwischen den Feldern */
+    width: 100%;
+}
+
+/* Klasse für Felder, die sich den Platz teilen */
+.half-width {
+    flex: 1;
+    /* Nimmt den verfügbaren Platz gleichmäßig ein */
+    min-width: 0;
+    /* Verhindert Layout-Probleme bei kleinen screens */
+}
+
+/* ============================================================
+   DATEIUPLOAD (CUSTOM DESIGN)
+   Ersetzt das Standard-HTML-Upload-Feld durch ein schönes Design.
+============================================================ */
+.file-upload-wrapper {
+    margin-top: 5px;
+    width: 100%;
+}
+
+/* Das eigentliche Input-Feld wird versteckt */
+.file-input-hidden {
+    display: none;
+}
+
+/* Der sichtbare Klick-Bereich für den Upload */
+.file-upload-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+
+    /* Farbverlauf von Weiß zu Pink */
+    background-color: var(--color-pink);
+    background-image: linear-gradient(to bottom, #fff, var(--color-pink));
+
+    border: 1px solid var(--color-gold);
+    border-radius: 4px;
+    cursor: pointer;
+    /* Hand-Cursor */
+    transition: all 0.3s ease;
+    text-align: center;
+    width: 100%;
+}
+
+/* Hover-Effekt für den Upload-Bereich */
+.file-upload-box:hover {
+    background: #fff;
+    border-color: var(--color-dark-red);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    /* Schwebe-Effekt */
+}
+
+.upload-icon {
+    font-size: 3rem;
+    color: var(--color-dark-red);
+    margin-bottom: 15px;
+    display: block;
+}
+
+.upload-text {
+    font-size: 1.1rem;
+    color: var(--color-dark-red);
+    font-family: var(--font-heading);
+    font-style: italic;
+    display: block;
+}
+
+/* ============================================================
+   SUBMIT BUTTON & ACTIONS
+   Buttons am Ende des Formulars.
+============================================================ */
+.form-actions {
+    margin-top: 40px;
+    text-align: center;
+    /* Button zentrieren */
+    width: 100%;
+}
+
+.btn {
+    background-color: var(--color-olive);
+    color: white;
+    border: none;
+    padding: 16px 50px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    /* Slightly more rounded */
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: auto;
+    display: inline-block;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    /* Subtle shadow */
+}
+
+.btn:hover {
+    background-color: var(--color-dark-red);
+    transform: translateY(-2px);
+    /* Lift effect */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    /* Stronger shadow on hover */
+}
+
+.btn:active {
+    transform: translateY(0);
+    /* Press down effect */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================================
+   RESPONSIVE DESIGN (MOBILE)
+   Anpassungen für Smartphones und Tablets (< 768px).
+============================================================ */
+@media (max-width: 768px) {
+
+    /* Layout wird vertikal (untereinander) */
+    .container {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .box {
+        padding: 30px;
+        /* Weniger Padding auf Handy */
+    }
+
+    /* Logo-Bereich oben kleiner machen */
+    .box:first-child {
+        min-height: 200px;
+        border-right: none;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    /* Nebeneinander liegende Felder untereinander schieben */
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+/* ============================================================
+   DASHBOARD & PRODUKT GRID (INDEX)
+   Styles für die Startseite.
+============================================================ */
+
+/* Container für die gesamte Startseite */
+.dashboard-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* Navigations-Buttons oben */
+.nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    /* Falls es zu viele werden */
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    /* Zarte Trennlinie */
+}
+
+/* Das Grid layout für die Produkte */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    width: 100%;
+}
+
+/* Einzelne Produkt-Karte */
+.product-card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    /* Bild ecken abrunden */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Produkt-Bild Bereich */
+.product-image-container {
+    width: 100%;
+    height: 250px;
+    background-color: #f9f9f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Bild füllt den Bereich, schneidet ggf. ab */
+}
+
+/* Button Stil "Danger" für Löschen */
+.btn-danger {
+    background-color: var(--color-dark-red);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-danger:hover {
+    background-color: #330000;
+    /* Noch dunkleres Rot */
+}
+
+/* Actions Container im Footer der Karte */
+.product-card-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Wenn kein Bild da ist (Fallback Styling) */
+.no-image {
+    font-size: 3rem;
+    color: #ddd;
+}
+
+/* Inhalt unter dem Bild */
+.product-info {
+    padding: 20px;
+}
+
+.product-title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    color: var(--color-dark-red);
+    margin: 0 0 10px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* ... wenn zu lang */
+}
+
+.product-price {
+    font-size: 1.2rem;
+    color: var(--color-olive);
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.product-meta {
+    font-size: 0.9rem;
+    color: #666;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
